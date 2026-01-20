@@ -1,0 +1,3 @@
+// Note: User prefers very aesthetic white / pink / beige UI palette (no purple/blue).
+
+

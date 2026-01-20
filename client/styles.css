@@ -1,0 +1,275 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+    background: linear-gradient(135deg, #f5c2c7 0%, #f5e6d3 100%);
+    min-height: 100vh;
+    padding: 20px;
+}
+
+.container {
+    max-width: 1400px;
+    margin: 0 auto;
+    background: white;
+    border-radius: 12px;
+    box-shadow: 0 20px 60px rgba(255, 179, 186, 0.3);
+    overflow: hidden;
+}
+
+/* Header */
+header {
+    background: linear-gradient(135deg, #ffb3ba 0%, #ffdfba 100%);
+    color: #8b4a5c;
+    padding: 20px 30px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+header h1 {
+    font-size: 24px;
+    font-weight: 600;
+}
+
+.user-info {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.user-name {
+    cursor: pointer;
+    padding: 4px 8px;
+    border-radius: 4px;
+    transition: all 0.2s;
+    user-select: none;
+}
+
+.user-name:hover {
+    background: rgba(255, 255, 255, 0.2);
+    text-decoration: underline;
+}
+
+.user-name {
+    cursor: pointer;
+    font-weight: 500;
+}
+
+.status-indicator {
+    font-size: 12px;
+    animation: pulse 2s infinite;
+}
+
+.status-indicator.connected {
+    color: #d4a574;
+}
+
+.status-indicator.disconnected {
+    color: #ff9aa2;
+}
+
+@keyframes pulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.5; }
+}
+
+/* Controls */
+.controls {
+    background: #faf5f0;
+    padding: 20px 30px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+    align-items: center;
+    border-bottom: 1px solid #f5e6d3;
+}
+
+.control-group {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.control-group label {
+    font-weight: 500;
+    color: #8b6f5e;
+    font-size: 14px;
+}
+
+.tool-btn {
+    padding: 8px 16px;
+    border: 2px solid #f5c2c7;
+    background: white;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 16px;
+    transition: all 0.2s;
+    color: #8b4a5c;
+}
+
+.tool-btn:hover {
+    background: #fff5f5;
+    border-color: #ffb3ba;
+}
+
+.tool-btn.active {
+    background: #ffb3ba;
+    color: white;
+    border-color: #ff9aa2;
+}
+
+#colorPicker {
+    width: 50px;
+    height: 35px;
+    border: 2px solid #f5c2c7;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+#colorInput {
+    width: 80px;
+    padding: 6px 10px;
+    border: 2px solid #f5c2c7;
+    border-radius: 6px;
+    font-family: monospace;
+    font-size: 14px;
+    color: #8b4a5c;
+}
+
+#widthSlider {
+    width: 120px;
+}
+
+#widthValue {
+    min-width: 40px;
+    font-size: 14px;
+    color: #8b6f5e;
+}
+
+.action-btn {
+    padding: 8px 16px;
+    border: 2px solid #f5c2c7;
+    background: white;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 14px;
+    transition: all 0.2s;
+    color: #8b4a5c;
+}
+
+.action-btn:hover {
+    background: #fff5f5;
+    border-color: #ffb3ba;
+}
+
+.action-btn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.action-btn.danger {
+    border-color: #ff9aa2;
+    color: #c85a6d;
+}
+
+.action-btn.danger:hover {
+    background: #ffe5e7;
+}
+
+/* Canvas Container */
+.canvas-container {
+    position: relative;
+    background: white;
+    border: 2px solid #f5e6d3;
+    margin: 20px;
+    border-radius: 8px;
+    overflow: hidden;
+    cursor: crosshair;
+    /* Ensure container doesn't block canvas events */
+    pointer-events: auto;
+}
+
+#drawingCanvas,
+#cursorCanvas {
+    display: block;
+    width: 100%;
+    height: 600px;
+    touch-action: none;
+}
+
+#drawingCanvas {
+    background: white;
+    position: relative;
+    z-index: 1;
+    /* Ensure drawing canvas receives pointer events */
+    pointer-events: auto;
+}
+
+#cursorCanvas {
+    position: absolute;
+    top: 0;
+    left: 0;
+    pointer-events: none;
+    z-index: 2;
+}
+
+/* Users Panel */
+.users-panel {
+    background: #faf5f0;
+    padding: 20px 30px;
+    border-top: 1px solid #f5e6d3;
+}
+
+.users-panel h3 {
+    font-size: 16px;
+    color: #8b6f5e;
+    margin-bottom: 10px;
+}
+
+#usersList {
+    list-style: none;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.user-item {
+    background: white;
+    padding: 8px 12px;
+    border-radius: 6px;
+    border: 2px solid #f5c2c7;
+    font-size: 14px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: #8b4a5c;
+}
+
+.user-color {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    display: inline-block;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .controls {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .canvas-container {
+        margin: 10px;
+    }
+
+    #drawingCanvas,
+    #cursorCanvas {
+        height: 400px;
+    }
+}
+

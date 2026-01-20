@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Real-Time Collaborative Drawing Canvas</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header>
+            <h1>🎨 Collaborative Drawing Canvas</h1>
+            <div class="user-info">
+                <!-- Display name is clickable to edit -->
+                <span id="userName" class="user-name" title="Click to edit your name">Connecting...</span>
+                <span class="status-indicator" id="statusIndicator">●</span>
+            </div>
+        </header>
+
+        <!-- Controls Panel -->
+        <div class="controls">
+            <div class="control-group">
+                <label>Tool:</label>
+                <button id="brushBtn" class="tool-btn active">🖌️ Brush</button>
+                <button id="eraserBtn" class="tool-btn">🧹 Eraser</button>
+            </div>
+
+            <div class="control-group">
+                <label>Color:</label>
+                <input type="color" id="colorPicker" value="#000000">
+                <input type="text" id="colorInput" value="#000000" maxlength="7">
+            </div>
+
+            <div class="control-group">
+                <label>Width:</label>
+                <input type="range" id="widthSlider" min="1" max="50" value="5">
+                <span id="widthValue">5px</span>
+            </div>
+
+            <div class="control-group">
+                <button id="undoBtn" class="action-btn">↶ Undo</button>
+                <button id="redoBtn" class="action-btn">↷ Redo</button>
+                <button id="clearBtn" class="action-btn danger">🗑️ Clear</button>
+            </div>
+        </div>
+
+        <!-- Canvas Container -->
+        <div class="canvas-container">
+            <canvas id="drawingCanvas"></canvas>
+            <canvas id="cursorCanvas"></canvas>
+        </div>
+
+        <!-- Users Panel -->
+        <div class="users-panel">
+            <h3>Online Users (<span id="userCount">0</span>)</h3>
+            <ul id="usersList"></ul>
+        </div>
+    </div>
+
+    <script src="/socket.io/socket.io.js"></script>
+    <script src="client.js"></script>
+</body>
+</html>
+
